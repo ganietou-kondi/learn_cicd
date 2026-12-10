@@ -10,12 +10,20 @@ on:
 # jobs      
 jobs:
     #jobs build
-
     example_jobs:
         runs-on: ubuntu-slim
         steps: 
             #Step Exemple
+            # Step 1
             - name: Example
               run: echo "my ci"
+            # Step 2  
             - name: Show ip
               run: ip a  
+    #Tes api
+    test_api:
+        runs-on: ubuntu-slim
+        steps:
+            - name: "Test api endpoints"
+              run: node test.js
+        

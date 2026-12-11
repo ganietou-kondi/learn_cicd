@@ -38,7 +38,7 @@ jobs:
               run: docker build --check . 
 
             - name: 2. Construire l'image
-              run: docker build -t api:v1 .
+              run: docker build -t ganietou/api .
 
             - name: 3. se connecter a dockerhub
               uses: docker/login-action@v4
@@ -48,7 +48,7 @@ jobs:
 
 
             - name: 4. Pousser l'image sur dockerhub 
-              run: docker push api:v1   
+              run: docker push ganietou/api
         
 
               

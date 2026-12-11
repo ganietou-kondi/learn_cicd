@@ -34,11 +34,20 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
-            - name: verifie la validiter du dockerfile
-              run: docker build --check .        
-            - name: Construire l'image
-              run: docker build -t api:v1 .  
-            - name: Pousser l'image sur dockerhub 
+            - name: 1. verifie la validiter du dockerfile
+              run: docker build --check . 
+
+            - name: 2. Construire l'image
+              run: docker build -t api:v1 .
+
+            - name: 3. se connecter a dockerhub
+              uses: docker/login-action@v4
+              with:
+                username: ${{ secrets.Docker_HUB_USERNAME }}
+                password: ${{ secrets.Docker_HUB_PASSWORD }}
+
+
+            - name: 4. Pousser l'image sur dockerhub 
               run: docker push api:v1   
         
 

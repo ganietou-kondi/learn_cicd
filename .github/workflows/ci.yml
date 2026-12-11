@@ -16,7 +16,7 @@ jobs:
             #Step Exemple
             # Step 1
             - name: Example
-              run: echo "my ci"
+              run: echo "MY CI"
             # Step 2  
             - name: Show ip
               run: ip a  

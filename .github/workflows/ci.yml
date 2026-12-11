@@ -30,14 +30,16 @@ jobs:
             - name: "Test api endpoints"
               run: node test.js
     #construire l'image
-    build_docker_image:
+    build_docker_image_and_push_to_docker_hub:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
             - name: verifie la validiter du dockerfile
               run: docker build --check .        
             - name: Construire l'image
-              run: docker build -t api:v1 .    
+              run: docker build -t api:v1 .  
+            - name: Pousser l'image sur dockerhub 
+              run: docker push api:v1   
         
 
               
